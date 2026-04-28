@@ -659,8 +659,10 @@ class RcloneGUI:
             self.local_files_list.insert(tk.END,f"<Error listing files: {e}>")
             logger.error(f"Error listing local files in {current_path_str}", exc_info=True)
     def on_local_double_click(self,event): 
-        if not hasattr(self,'local_files_list'): return; sel=self.local_files_list.curselection();
-        if not sel: return; item=self.local_files_list.get(sel[0]); cur_dir=self.current_local_path.get(); new_path=""
+        if not hasattr(self,'local_files_list'): return
+        sel=self.local_files_list.curselection()
+        if not sel: return
+        item=self.local_files_list.get(sel[0]); cur_dir=self.current_local_path.get(); new_path=""
         if item=="../": new_path=os.path.dirname(cur_dir)
         elif item.endswith("/"): new_path=os.path.normpath(os.path.join(cur_dir,item.rstrip('/')))
         else: self.log_message_gui(f"Dbl-clicked local file: {item}.\n",is_info=True); return
@@ -687,8 +689,10 @@ class RcloneGUI:
             elif not self.remote_files_list.size(): self.remote_files_list.insert(tk.END,"<Remote folder empty>")
         else: self.log_message_gui(f"Error listing '{full_remote_path}'. Rclone: {err_msg.strip() if err_msg else 'See logs'}\n",is_error=True); self.remote_files_list.insert(tk.END,f"<Error: {err_msg.strip() if err_msg else 'See logs'}>")
     def on_remote_double_click(self,event): 
-        if not hasattr(self,'remote_files_list'): return; sel=self.remote_files_list.curselection();
-        if not sel: return; item=self.remote_files_list.get(sel[0])
+        if not hasattr(self,'remote_files_list'): return
+        sel=self.remote_files_list.curselection()
+        if not sel: return
+        item=self.remote_files_list.get(sel[0])
         if item.endswith("/") or item=="../": self.refresh_remote_files(sub_item_nav=item)
         else: self.log_message_gui(f"Dbl-clicked remote file: {item}.\n",is_info=True)
     def update_remote_path_display(self): 
