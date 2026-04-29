@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+build/
+dist/
+
+src/log.txt
+rclone_gui_fatal_error.txt
